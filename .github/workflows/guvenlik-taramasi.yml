@@ -1,0 +1,23 @@
+name: Güvenlik taraması
+
+# gitleaks (gizli anahtar, tüm git geçmişi) + Semgrep (statik analiz).
+# İşin kendisi ortak depoda: kurtorcun/security-workflows (README orada).
+# Private depo kişisel hesapta olduğu için GitHub'ın kendi code scanning /
+# secret scanning özellikleri burada açılamıyor; bu onların ücretsiz karşılığı.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Yeni kurallar kod değişmeden de yeni bulgu üretir.
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  tarama:
+    uses: kurtorcun/security-workflows/.github/workflows/guvenlik-taramasi.yml@main
+    with:
+      semgrep-config: p/default p/javascript
